@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home - My Website</title>
+  <style>
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    
+    header {
+      background-color: #1f2937;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    }
+    
+    nav {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+    
+    @keyframes navEntrance {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 3.5rem;
+      height: 6rem;
+      animation: navEntrance 0.8s ease-out forwards;
+    }
+    
+    .nav-links a {
+      display: inline-flex;
+      align-items: center;
+      padding: 0 0.25rem;
+      color: white;
+      text-decoration: none;
+      
+      /* Updated to the professional font */
+      font-family: 'Grenze Gotisch', serif; 
+      font-size: 1.6rem;      
+      text-transform: uppercase; 
+      letter-spacing: 1px;  
+      
+      font-weight: 700;
+      position: relative;
+      transition: color 0.3s ease;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 3px;
+      bottom: 20px; 
+      left: 0;
+      background-color: #9ca3af;
+      transition: width 0.3s ease;
+    }
+    
+    .nav-links a:hover {
+      color: #d1d5db;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+    
+    main {
+    flex: 1;
+    background-image: url('Armor.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    filter: brightness(1.3);
+  
+    /* Adds Flexbox to center the hero vertically */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    }
+
+    .hero {
+    width: 100%;
+    padding: 2rem 1rem;
+    position: relative;
+    }
+
+    .hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 1000px; /* Widened slightly to balance the new height */
+    width: 90%;
+  
+    /* Set minimum height to 65% of the screen */
+    min-height: 65vh; 
+  
+    margin: 0 auto;
+    background: rgba(0, 0, 0, 0.75); 
+    padding: 4rem 2rem; /* Increased padding for more space inside */
+    border-radius: 12px;
+    backdrop-filter: blur(8px);
+  
+    /* Centers the content inside the box vertically */
+    display: flex;
+    flex-direction: column;
+    justify-content: center; 
+    align-items: center;
+    }
+
+    /* Make the logo bigger to match the bigger box */
+    .hero-content img {
+    width: 200px !important; 
+    height: 200px !important;
+    margin-bottom: 1.5rem;
+    border: 4px solid rgba(255, 255, 255, 0.1); /* Optional: adds a slight metallic rim */
+    }
+
+    /* 2. Scale up the Title */
+    h1 {
+    font-size: 4.5rem; /* Increased from 3.5rem */
+    font-weight: 800;
+    letter-spacing: -1px;
+    margin-bottom: 2rem;
+    color: white;
+    text-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+    }
+
+    /* 3. Scale up the Paragraph */
+    .hero p {
+    font-size: 1.8rem; /* Increased from 1.5rem */
+    max-width: 50rem; /* widened to fit the larger text */
+    margin-bottom: 3rem;
+    line-height: 1.4;
+    color: #e5e7eb;
+    }
+
+    /* 4. Make the Buttons chunky and bold */
+    .btn {
+    padding: 1rem 1rem; /* Increased padding */
+    font-size: 1.3rem;      /* Larger text */
+    border-radius: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 700;
+    transition: transform 0.2s ease, background-color 0.2s;
+    }
+
+    .button-group {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    margin-top: 1rem;
+    flex-wrap: wrap;
+    }
+
+    /* Added a hover effect since the buttons are now a main focus */
+    .btn:hover {
+    transform: translateY(-3px); /* Makes them "lift" when hovered */
+    }
+    
+    .btn-primary {
+      background-color: #1f2937;
+      color: white;
+    }
+    
+    .btn-primary:hover {
+      background-color: #111827;
+    }
+    
+    .btn-secondary {
+      background-color: white;
+      color: #1f2937;
+    }
+    
+    .btn-secondary:hover {
+      background-color: #f3f4f6;
+    }
+    
+    footer {
+      background-color: #4b5563;
+      border-top: 1px solid #374151;
+      padding: 1.5rem 1rem;
+      text-align: center;
+      color: #e5e7eb;
+    }
+    
+    @media (max-width: 640px) {
+      h1 {
+        font-size: 2rem;
+      }
+      
+      .hero p {
+        font-size: 1rem;
+      }
+      
+      .button-group {
+      display: flex;          /* This turns on the flexible layout */
+      justify-content: center; /* Centers both buttons horizontally */
+      gap: 3rem;              /* This creates the large space between them */
+      margin-top: 1rem;       /* Gives some room between the text and buttons */
+      }
+      
+      .btn {
+        width: 100%;
+        max-width: 300px;
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav>
+      <div class="nav-links">
+        <a href="index.html">>Home</a>
+        <a href="about.html">About Me</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <div class="hero">
+        <div class="hero-content">
+          <div style="display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1rem; margin-bottom:1.5rem;">
+            <img src="Logo.png" alt="Steel Forge Studios Logo" style="width:200px; height:200px; border-radius:50%; object-fit:cover;">
+            <h1>Steel Forge Studios</h1> 
+        </div>
+          <p>
+            Welcome to Steel forge Studios where you can view my work and discover what I make.
+          </p>
+          <div class="button-group">
+            <a href="about.html" class="btn btn-primary">
+              Learn More About Me
+            </a>
+            <a href="gallery.html" class="btn btn-secondary">
+              View Gallery
+            </a>
+          </div>
+        </div>
+      </div>
+  </main>
+
+  <footer>
+    <p>© 2026 Steel Forge Studios All rights reserved</p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gallery - My Website</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      width: 100%;        
+    }
+    
+    header {
+      background-color: #1f2937;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    }
+    
+    nav {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 3.5rem;
+      height: 6rem;
+    }
+    
+    .nav-links a {
+      display: inline-flex;
+      align-items: center;
+      padding: 0 0.25rem;
+      color: white;
+      text-decoration: none;
+      font-family: 'Grenze Gotisch', serif; 
+      font-size: 1.6rem;      
+      text-transform: uppercase; 
+      letter-spacing: 1px;  
+      font-weight: 700;
+      position: relative;
+      transition: color 0.3s ease;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 3px;
+      bottom: 20px; 
+      left: 0;
+      background-color: #9ca3af;
+      transition: width 0.3s ease;
+    }
+    
+    .nav-links a:hover { color: #d1d5db; }
+    .nav-links a:hover::after { width: 100%; }
+    
+    main {
+      flex: 1;            
+      overflow-y: auto;   
+      background-image: url('Forge.jpg');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed; 
+      background-repeat: no-repeat;
+    }
+
+    .gallery-container {
+    max-width: 1280px;
+    margin: 2rem auto; 
+    padding: 2rem;
+    background: rgba(0, 0, 0, 0.75); 
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 1rem;
+    height: auto; 
+    min-height: 80%;
+  
+    display: flex;
+    flex-direction: column;
+    }
+    
+    h1 {
+      font-size: 2.5rem;
+      font-weight: bold;
+      margin-bottom: 3rem;
+      text-align: center;
+      color: white;
+    }
+    
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+      flex: 1;
+      overflow: hidden; 
+    }
+
+    .gallery-item {
+      position: relative;
+      height: 100%; 
+      overflow: hidden;
+      border-radius: 0.5rem;
+      cursor: pointer;
+    }
+    
+    .overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(transparent, rgba(0, 0, 0, 0.8)); 
+      color: white;
+      display: flex;
+      align-items: flex-end;    
+      justify-content: center;  
+      padding-bottom: 1.5rem;  
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .overlay span {
+      font-size: 0.9rem;        
+      font-weight: 600;         
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      text-align: center;      
+      padding: 0 10px;      
+      word-wrap: break-word; 
+      width: 100%;          
+    }
+
+    .gallery-item:hover .overlay { opacity: 1; }
+    
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.3s;
+    }
+    
+    .gallery-item:hover img { transform: scale(1.1); }
+    
+    footer {
+      background-color: #4b5563;
+      border-top: 1px solid #374151;
+      padding: 1.5rem 1rem;
+      text-align: center;
+      color: #e5e7eb;
+    }
+
+    @media (min-width: 640px) {
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    
+    @media (min-width: 1024px) {
+      .gallery-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+    
+    @media (max-width: 640px) {
+      h1 { font-size: 2rem; }
+    }
+
+    /* ─── LIGHTBOX ─────────────────────────────────────────── */
+    .lightbox-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.88);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      animation: lbFadeIn 0.25s ease;
+    }
+
+    .lightbox-overlay.open { display: flex; }
+
+    @keyframes lbFadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+
+    .lightbox-panel {
+      display: flex;
+      gap: 1.25rem;
+      max-width: 1100px;
+      width: 100%;
+      max-height: 90vh;
+      animation: lbSlideUp 0.28s ease;
+    }
+
+    @keyframes lbSlideUp {
+      from { transform: translateY(24px); opacity: 0; }
+      to   { transform: translateY(0);    opacity: 1; }
+    }
+
+    /* Image side */
+    .lightbox-img-wrap {
+      flex: 1 1 0;
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 0.75rem;
+      overflow: hidden;
+      background: #111;
+      max-height: 85vh;
+    }
+
+    .lightbox-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    /* Notes side */
+    .lightbox-notes {
+      width: 280px;
+      flex-shrink: 0;
+      background: linear-gradient(160deg, #0d1117 0%, #0a0e14 60%, #0d1117 100%);
+      border: 1px solid #2d3f55;
+      border-radius: 0.75rem;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      max-height: 85vh;
+      overflow: hidden;
+      box-shadow: 0 0 30px rgba(30, 80, 140, 0.15), inset 0 1px 0 rgba(100,160,255,0.06);
+    }
+
+    .lightbox-notes-header {
+      background: linear-gradient(90deg, #111827, #1f2937, #111827);
+      border-bottom: 1px solid #2d3f55;
+      padding: 0.9rem 1.25rem 0.75rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .lightbox-notes-header::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #4b6a8a, #9ca3af, #4b6a8a, transparent);
+    }
+
+    .lightbox-notes-header::after {
+      content: '⚒';
+      position: absolute;
+      right: 1rem;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 1.1rem;
+      opacity: 0.25;
+    }
+
+    .lightbox-notes-title {
+      color: #9ca3af;
+      font-family: 'Grenze Gotisch', serif;
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    .notes-divider {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0 1.25rem;
+      margin: 0.5rem 0;
+    }
+
+    .notes-divider::before,
+    .notes-divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+    }
+
+    .notes-divider::before { background: linear-gradient(90deg, transparent, #2d3f55); }
+    .notes-divider::after  { background: linear-gradient(90deg, #2d3f55, transparent); }
+
+    .notes-divider span {
+      color: #4b5563;
+      font-size: 0.6rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .lightbox-caption-wrap {
+      padding: 0.75rem 1.25rem 0.5rem;
+    }
+
+    .lightbox-caption-label {
+      font-size: 0.6rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: #4b6a8a;
+      margin-bottom: 0.35rem;
+    }
+
+    .lightbox-caption {
+      color: #9ca3af;
+      font-size: 0.82rem;
+      line-height: 1.55;
+      font-style: italic;
+      background: rgba(100,160,255,0.04);
+      border-left: 2px solid #2d3f55;
+      padding: 0.4rem 0.6rem;
+      border-radius: 0 0.3rem 0.3rem 0;
+    }
+
+    .lightbox-textarea-wrap {
+      flex: 1;
+      padding: 0.25rem 1.25rem 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      overflow-y: auto;
+    }
+
+    .lightbox-desc-block {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+
+    .lightbox-textarea-label {
+      font-size: 0.6rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: #4b6a8a;
+    }
+
+    .lightbox-desc-text {
+      color: #d1d5db;
+      font-size: 0.88rem;
+      line-height: 1.7;
+      font-family: Georgia, 'Times New Roman', serif;
+      background: rgba(100,160,255,0.03);
+      border: 1px solid #1f2d3d;
+      border-radius: 0.4rem;
+      padding: 0.75rem;
+    }
+
+    .lightbox-desc-text a {
+      color: #7eb3e0;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      transition: color 0.2s;
+    }
+
+    .lightbox-desc-text a:hover {
+      color: #e5e7eb;
+    }
+
+    .lightbox-image-counter {
+      margin-top: auto;
+      padding-top: 0.75rem;
+      border-top: 1px solid #1f2d3d;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: #4b5563;
+      font-size: 0.7rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    .lightbox-image-counter span {
+      color: #9ca3af;
+      font-weight: 600;
+    }
+
+    .lightbox-close {
+      position: fixed;
+      top: 1rem;
+      right: 1.25rem;
+      background: rgba(55,65,81,0.9);
+      border: 1px solid rgba(255,255,255,0.15);
+      color: white;
+      width: 2.25rem;
+      height: 2.25rem;
+      border-radius: 50%;
+      font-size: 1.1rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s;
+      z-index: 1010;
+    }
+
+    .lightbox-close:hover { background: rgba(75,85,99,0.95); }
+
+    /* Nav arrows */
+    .lightbox-arrow {
+      position: fixed;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(55,65,81,0.85);
+      border: 1px solid rgba(255,255,255,0.15);
+      color: white;
+      width: 2.75rem;
+      height: 2.75rem;
+      border-radius: 50%;
+      font-size: 1.2rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s;
+      z-index: 1010;
+    }
+
+    .lightbox-arrow:hover { background: rgba(75,85,99,0.95); }
+    .lightbox-arrow.prev { left: 1rem; }
+    .lightbox-arrow.next { right: 1rem; }
+
+    @media (max-width: 700px) {
+      .lightbox-panel { flex-direction: column; max-height: none; }
+      .lightbox-notes { width: 100%; max-height: 220px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About Me</a>
+        <a href="gallery.html">>Gallery</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <div class="gallery-container">
+      <h1>My creations inside the forge</h1>
+      
+      <div class="gallery-grid" id="galleryGrid">
+
+        <div class="gallery-item" data-src="Project 2.jpg" data-caption="Full Armor" data-desc="Fun fact about the place: Mt. Yangbew, often called Little Pulag is a popular hiking spot in La Trinidad, Benguet, famous for its 360-degree views, stunning sea of clouds, and massive, rolling grassy hills. 
+         Formerly known as Mt. Jambo or Jumbo, due to its history as a site for American Boy Scout jamborees, its also a grazing spot for horses. To know more about the place and how to get there here are some links about the place 
+         <a href='https://www.alltrails.com/trail/philippines/benguet/mount-yangbew' target='_blank'>Mount Yangbew </a>." data-index="0">
+          <img src="Project 2.jpg" alt="Full armor">
+          <div class="overlay"><span>Result of me wearing the full armor</span></div>
+        </div>
+        
+        <div class="gallery-item" data-src="Project 12.jpg" data-caption="Helmet & Sword" data-desc="Another fun fact about this place: The Baguio Cathedral or the Our Lady of the Atonement Cathedral was built back in 1920 to 1936 and is famous for its distinctive rose-colored exterior and for serving as a evacuation center during WWII where it was one of the few buildings to survive the 1945 Allied carpet bombing of the city, saving thousands of lives." data-index="1">
+          <img src="Project 12.jpg" alt="Helmet and sword">
+          <div class="overlay"><span>A picture of my helmet and sword</span></div>
+        </div>
+        
+        <div class="gallery-item" data-src="Project 3.jpg" data-caption="Armor Side View" data-desc="Did you know? that a full suit of medieval plate armor was surprisingly light and mobile, typically weighing only 20–25 kg or 44–55 lbs, which is less than the gear modern soldiers often carry. Far from being immobile, a well-fitted suit allowed knights to run, jump, and mount horses without help, distributing weight evenly across the body" data-index="2">
+          <img src="Project 3.jpg" alt="Armor sideview">
+          <div class="overlay"><span>A sideview picture of my armor</span></div>
+        </div>
+        
+        <div class="gallery-item" data-src="Project 6.jpg" data-caption="Cinematic Shot" data-desc="A dramatic, cinematic capture of the full armor in an outdoor setting. Shot to evoke the feel of a medieval battlefield." data-index="3">
+          <img src="Project 6.jpg" alt="Cinematic">
+          <div class="overlay"><span>A more cinematic picture of me</span></div>
+        </div>
+        
+        <div class="gallery-item" data-src="kneepad.jpg" data-caption="Bracers & Kneepads" data-desc="Here's a cool info about Bracers: Bracers (also called vambraces) were originally invented not for combat protection, but for archery — ancient archers wore a leather bracer on their inner forearm to protect the skin from the painful snap of the bowstring. The armored metal version worn by knights came much later, essentially borrowing the name from the archer's tool." data-index="4">
+          <img src="kneepad.jpg" alt="Bracers and kneepads">
+          <div class="overlay"><span>A picture of how I designed my bracers and kneepads on my current armor during the making process</span></div>
+        </div>
+        
+        <div class="gallery-item" data-src="Blade.jpg" data-caption="Blade Concept Sketch" data-desc="Fun fact about the shield I sketched: the Roman scutum (the large rectangular shield) was specifically designed to work in formation — soldiers would lock them together into a tortoise formation called the Testudo, creating a nearly impenetrable wall and roof of shields that protected entire units from arrow volleys and projectiles." data-index="5">
+          <img src="Blade.jpg" alt="Blade sketch">
+          <div class="overlay"><span>A sketch of a sword design I plan on making next project</span></div>
+        </div>
+        
+        <div class="gallery-item" data-src="Sideview.jpg" data-caption="Weathered Helmet Concept" data-desc="A fun fact about the Sallet helmet is that its iconic long tail design—originally meant to protect the neck from top-down blows in the 15th century—directly inspired the shape of the German Stahlhelm used in World War I and World War II." data-index="6">
+          <img src="Sideview.jpg" alt="Helmet sideview">
+          <div class="overlay"><span>A side view of my current helmet if weathered for a more battleworn look in the future</span></div>
+        </div>
+        
+        <div class="gallery-item" data-src="Helm.jpg" data-caption="Next Helmet Design" data-desc="Here's a fact about Armet helmets: An armet was a 15th-century Italian combat helmet that revolutionized head protection, but its most fascinating features often relate to its, at times, bizarre design and high-end engineering." data-index="7">
+          <img src="Helm.jpg" alt="Next helmet design">
+          <div class="overlay"><span>My next helmet design along with the sword</span></div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>© 2026 Steel Forge Studios All rights reserved</p>
+  </footer>
+
+  <!-- ─── LIGHTBOX ─────────────────────────────────────────── -->
+  <div class="lightbox-overlay" id="lightbox">
+    <button class="lightbox-close" id="lbClose" title="Close">✕</button>
+    <button class="lightbox-arrow prev" id="lbPrev" title="Previous">&#8592;</button>
+    <button class="lightbox-arrow next" id="lbNext" title="Next">&#8594;</button>
+
+    <div class="lightbox-panel">
+      <div class="lightbox-img-wrap">
+        <img id="lbImage" src="" alt="">
+      </div>
+
+      <div class="lightbox-notes">
+        <div class="lightbox-notes-header">
+          <div class="lightbox-notes-title">⚒ About This Piece</div>
+        </div>
+
+        <div class="lightbox-caption-wrap">
+          <div class="lightbox-caption-label">Title</div>
+          <div class="lightbox-caption" id="lbCaption"></div>
+        </div>
+
+        <div class="notes-divider"><span>✦</span></div>
+
+        <div class="lightbox-textarea-wrap">
+          <div class="lightbox-desc-block">
+            <div class="lightbox-textarea-label">Description</div>
+            <div class="lightbox-desc-text" id="lbDesc"></div>
+          </div>
+
+          <div class="lightbox-image-counter">
+            Image <span id="lbCounter">1 / 8</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const items = Array.from(document.querySelectorAll('.gallery-item'));
+    const lightbox = document.getElementById('lightbox');
+    const lbImage = document.getElementById('lbImage');
+    const lbCaption = document.getElementById('lbCaption');
+    const lbDesc = document.getElementById('lbDesc');
+    const lbCounter = document.getElementById('lbCounter');
+    let currentIndex = 0;
+
+    function openLightbox(index) {
+      currentIndex = index;
+      const item = items[index];
+      lbImage.src = item.dataset.src;
+      lbImage.alt = item.dataset.caption;
+      lbCaption.textContent = item.dataset.caption;
+      lbDesc.innerHTML = item.dataset.desc;
+      lbCounter.textContent = `${index + 1} / ${items.length}`;
+      lightbox.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+      lightbox.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    function navigate(dir) {
+      currentIndex = (currentIndex + dir + items.length) % items.length;
+      openLightbox(currentIndex);
+    }
+
+    items.forEach((item, i) => item.addEventListener('click', () => openLightbox(i)));
+    document.getElementById('lbClose').addEventListener('click', closeLightbox);
+    lightbox.addEventListener('click', (e) => { if (e.target === lightbox) closeLightbox(); });
+    document.getElementById('lbPrev').addEventListener('click', () => navigate(-1));
+    document.getElementById('lbNext').addEventListener('click', () => navigate(1));
+    document.addEventListener('keydown', (e) => {
+      if (!lightbox.classList.contains('open')) return;
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowLeft') navigate(-1);
+      if (e.key === 'ArrowRight') navigate(1);
+    });
+  </script>
+</body>
+</html>
